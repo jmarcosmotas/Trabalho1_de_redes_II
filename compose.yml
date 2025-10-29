@@ -1,0 +1,149 @@
+services:
+  server_seq:
+    build: .
+    image: "ubuntu_python"
+    container_name: "server_seq"
+    ports:
+      - "5050:80"
+    volumes:
+    - ./server_seq.py:/app/server_seq.py
+    - ./bd.py:/app/bd.py
+    working_dir: /app
+    command: python3 server_seq.py
+    networks:
+      lan1:
+        ipv4_address: 72.30.0.126
+
+  claent_seq_1:
+    build: .
+    image: "ubuntu_python"
+    container_name: "claent_seq_1" 
+    volumes:
+    - ./claent_seq.py:/app/claent_seq.py
+    tty: true
+    stdin_open: true
+    command: python3 claent_seq.py
+    networks:
+      lan1:
+        ipv4_address: 72.30.0.2
+
+  claent_seq_2:
+    build: .
+    image: "ubuntu_python"
+    container_name: "claent_seq_2"
+    volumes:
+    - ./claent_seq.py:/app/claent_seq.py
+    tty: true
+    stdin_open: true
+    command: python3 claent_seq.py
+    networks:
+      lan1:
+        ipv4_address: 72.30.0.3
+
+  claent_seq_3:
+    build: .
+    image: "ubuntu_python"
+    container_name: "claent_seq_3"
+    volumes:
+    - ./claent_seq.py:/app/claent_seq.py
+    tty: true
+    stdin_open: true
+    command: python3 claent_seq.py
+    networks:
+      lan1:
+        ipv4_address: 72.30.0.4
+
+  claent_seq_4:
+    build: .
+    image: "ubuntu_python"
+    container_name: "claent_seq_4"
+    volumes:
+    - ./claent_seq.py:/app/claent_seq.py
+    tty: true
+    stdin_open: true
+    command: python3 claent_seq.py
+    networks:
+      lan1:
+        ipv4_address: 72.30.0.5
+  
+  server_con:
+    build: .
+    image: "ubuntu_python"
+    container_name: "server_con"
+    ports:
+      - "8080:80"
+    volumes:
+      - ./server_con.py:/app/server_con.py
+      - ./bd.py:/app/bd.py
+    command: python3 server_con.py
+    networks:
+      lan2:
+        ipv4_address: 72.30.0.254 
+
+  claent_con_1:
+    build: .
+    image: "ubuntu_python"
+    container_name: "claent_con_1"
+    volumes:
+      - ./claent_con.py:/app/claent_con.py
+    tty: true
+    stdin_open: true
+    command: python3 claent_con.py
+    networks:
+      lan2:
+        ipv4_address: 72.30.0.130
+
+  claent_con_2:
+    build: .
+    image: "ubuntu_python"
+    container_name: "claent_con_2"
+    tty: true
+    stdin_open: true
+    command: python3 claent_con.py
+    volumes:
+      - ./claent_con.py:/app/claent_con.py
+    networks:
+      lan2:
+        ipv4_address: 72.30.0.131
+
+  claent_con_3:
+    build: .
+    image: "ubuntu_python"
+    container_name: "claent_con_3"
+    tty: true
+    stdin_open: true
+    command: python3 claent_con.py
+    volumes:
+      - ./claent_con.py:/app/claent_con.py
+    networks:
+      lan2:
+        ipv4_address: 72.30.0.132
+  
+  claent_con_4:
+    build: .
+    image: "ubuntu_python"
+    container_name: "claent_con_4"
+    tty: true
+    stdin_open: true
+    command: python3 claent_con.py
+    volumes:
+      - ./claent_con.py:/app/claent_con.py
+    networks:
+      lan2:
+        ipv4_address: 72.30.0.133
+
+networks:
+  lan1:
+    driver: bridge
+    name: lan1
+    ipam:
+      config:
+        - subnet: 72.30.0.0/25 
+
+  lan2:
+    driver: bridge
+    name: lan2
+    ipam:
+      config:
+        - subnet: 72.30.0.128/25 
+
